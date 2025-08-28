@@ -1,0 +1,221 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(31, 38, 135, 0.15);
+}
+
+/* Dropdown menu styles */
+#user-dropdown,
+#mobile-user-dropdown {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    z-index: 10001 !important;
+    position: absolute !important;
+}
+
+#user-dropdown a,
+#user-dropdown button,
+#mobile-user-dropdown a,
+#mobile-user-dropdown button {
+    transition: all 0.2s ease;
+}
+
+#user-dropdown a:hover,
+#user-dropdown button:hover,
+#mobile-user-dropdown a:hover,
+#mobile-user-dropdown button:hover {
+    background-color: #f8fafc;
+    padding-left: 1.25rem;
+}
+
+#user-menu-button,
+#mobile-user-menu-button {
+    transition: all 0.3s ease;
+}
+
+#user-menu-button:hover,
+#mobile-user-menu-button:hover {
+    color: #2d2d4c;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2d2d4c, #4a3f7f);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(45, 45, 76, 0.2);
+}
+
+.nav-item {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: #2d2d4c;
+}
+
+.nav-item::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #2d2d4c;
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after {
+    width: 100%;
+}
+
+/* Mobile menu styles */
+.mobile-menu {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 9998;
+}
+
+.mobile-menu.open {
+    transform: translateX(0);
+}
+
+/* Hamburger menu animation */
+.hamburger-line {
+    transition: all 0.3s ease;
+}
+
+.hamburger.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+@media (min-width: 768px) {
+    .dashboard-card {
+        backdrop-filter: blur(10px);
+    }
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Background elements */
+.bg-element {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+/* Floating animation for elements */
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Text shimmer effect */
+.text-shimmer {
+    background: linear-gradient(90deg, #2d2d4c, #4a3f7f, #2d2d4c);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+/* Animation delays */
+.animate-delay-1 {
+    animation-delay: 0.2s;
+}
+.animate-delay-2 {
+    animation-delay: 0.4s;
+}
+.animate-delay-3 {
+    animation-delay: 0.6s;
+}
+.animate-delay-4 {
+    animation-delay: 0.8s;
+}
+.animate-delay-5 {
+    animation-delay: 1s;
+}
+
+/* Pulse animation */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}

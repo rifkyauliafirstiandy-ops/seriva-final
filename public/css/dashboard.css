@@ -1,0 +1,464 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(31, 38, 135, 0.15);
+}
+
+/* Dropdown menu styles - FIXED Z-INDEX */
+#user-dropdown,
+#mobile-user-dropdown {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    z-index: 10001 !important;
+    position: absolute !important;
+}
+
+#user-dropdown a,
+#user-dropdown button,
+#mobile-user-dropdown a,
+#mobile-user-dropdown button {
+    transition: all 0.2s ease;
+}
+
+#user-dropdown a:hover,
+#user-dropdown button:hover,
+#mobile-user-dropdown a:hover,
+#mobile-user-dropdown button:hover {
+    background-color: #f8fafc;
+    padding-left: 1.25rem;
+}
+
+#user-menu-button,
+#mobile-user-menu-button {
+    transition: all 0.3s ease;
+}
+
+#user-menu-button:hover,
+#mobile-user-menu-button:hover {
+    color: #2d2d4c;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2d2d4c, #4a3f7f);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(45, 45, 76, 0.2);
+}
+
+.mood-btn {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* Reminder popup styles */
+#reminder-popup,
+#success-popup {
+    transition: all 0.5s ease;
+    max-width: 90%;
+    width: auto;
+    z-index: 1000;
+}
+
+.mood-btn:hover,
+.mood-btn.active {
+    transform: translateY(-5px);
+    border-color: #2d2d4c;
+    box-shadow: 0 8px 15px rgba(45, 45, 76, 0.1);
+}
+
+.nav-item {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+    color: #2d2d4c;
+}
+
+.nav-item::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #2d2d4c;
+    transition: width 0.3s ease;
+}
+
+.nav-item:hover::after {
+    width: 100%;
+}
+
+.calendar-day {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-day:hover {
+    background-color: #f1f5f9;
+    transform: scale(1.05);
+}
+
+.quote-card {
+    background: linear-gradient(135deg, #bfa2db, #a7c7e7);
+    transition: all 0.3s ease;
+}
+
+.quote-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(31, 38, 135, 0.2);
+}
+
+/* Mobile menu styles */
+.mobile-menu {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 9998;
+}
+
+.mobile-menu.open {
+    transform: translateX(0);
+}
+
+/* Hamburger menu animation */
+.hamburger-line {
+    transition: all 0.3s ease;
+}
+
+.hamburger.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+@media (min-width: 768px) {
+    .dashboard-card {
+        backdrop-filter: blur(10px);
+    }
+}
+
+.mood-senang {
+    background-color: #c6f6d5;
+    color: #22543d;
+}
+
+.mood-sedih {
+    background-color: #bee3f8;
+    color: #1a365d;
+}
+
+.mood-stres {
+    background-color: #fed7d7;
+    color: #742a2a;
+}
+
+.mood-tenang {
+    background-color: #e9d8fd;
+    color: #44337a;
+}
+
+/* Modal styles */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.modal-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 1001;
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.journal-item {
+    border-left: 4px solid #2d2d4c;
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0 8px 8px 0;
+}
+
+.journal-item:hover {
+    transform: translateX(5px);
+    background: #f1f5f9;
+}
+
+.journal-date {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.journal-content {
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.journal-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-edit {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.btn-edit:hover {
+    background-color: #d1d5db;
+    transform: translateY(-2px);
+}
+
+.btn-delete {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.btn-delete:hover {
+    background-color: #fecaca;
+    transform: translateY(-2px);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #6b7280;
+}
+
+/* Floating animation for elements */
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Pulse animation */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Background elements */
+.bg-element {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+/* Text shimmer effect */
+.text-shimmer {
+    background: linear-gradient(90deg, #2d2d4c, #4a3f7f, #2d2d4c);
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s infinite linear;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+/* Animation delays */
+.animate-delay-1 {
+    animation-delay: 0.2s;
+}
+
+.animate-delay-2 {
+    animation-delay: 0.4s;
+}
+
+.animate-delay-3 {
+    animation-delay: 0.6s;
+}
+
+.animate-delay-4 {
+    animation-delay: 0.8s;
+}
+
+.animate-delay-5 {
+    animation-delay: 1s;
+}
+
+/* New animations from example */
+.btn-hover-effect {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-hover-effect::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: all 0.6s ease;
+}
+
+.btn-hover-effect:hover::before {
+    left: 100%;
+}
+
+.pulse-slow {
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.feature-card {
+    transform: translateY(0);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Close button styles */
+.close-modal {
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.close-modal:hover {
+    background-color: #f3f4f6;
+}

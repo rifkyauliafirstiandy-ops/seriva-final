@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+    <title>Seriva - Detail Mood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="<?php echo e(asset('css/mood.css')); ?>">
+</head>
+
+<body class="min-h-screen">
+    <!-- Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="bg-element w-64 h-64 bg-purple-300 top-1/4 -left-16 floating animate-delay-1"></div>
+        <div class="bg-element w-48 h-48 bg-blue-300 top-1/3 -right-12 floating animate-delay-2"></div>
+        <div class="bg-element w-32 h-32 bg-pink-300 bottom-1/4 left-1/4 floating animate-delay-3"></div>
+        <div class="bg-element w-40 h-40 bg-indigo-300 bottom-1/3 right-1/4 floating animate-delay-4"></div>
+
+        <!-- Additional animated background elements -->
+        <div class="absolute top-1/4 left-1/4 w-20 h-20 rounded-full bg-purple-100/20 animate__animated animate__pulse animate__infinite animate__slower floating"
+            style="animation-delay: 0.5s;"></div>
+        <div class="absolute top-1/3 right-1/4 w-16 h-16 rounded-full bg-blue-100/20 animate__animated animate__pulse animate__infinite animate__slower floating"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-24 h-24 rounded-full bg-pink-100/15 animate__animated animate__pulse animate__infinite animate__slower floating"
+            style="animation-delay: 1.5s;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md px-4 py-4 md:px-6 relative" style="z-index: 1000;">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center animate__animated animate__fadeInLeft">
+                <img src="<?php echo e(asset('img/logo-seriva.png')); ?>" alt="Logo Seriva" class="h-[50px] w-[50px] mr-2">
+                <h1 class="text-2xl font-bold text-[#2D2D4C]">Seriva</h1>
+            </div>
+
+            
+            <?php echo $__env->make('layouts.dekstop', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+            
+            <?php echo $__env->make('layouts.mobile', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+
+
+
+        </div>
+    </nav>
+
+
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6 md:py-8 relative" style="z-index: 1;">
+        <!-- Header Section -->
+        <div class="dashboard-card p-6 mb-6 md:mb-8 animate__animated animate__fadeInUp feature-card">
+            <h2 class="text-2xl md:text-3xl font-bold text-[#2D2D4C] mb-4">Statistik Mood Bulan Ini</h2>
+            <p class="text-gray-600">Visualisasi distribusi mood Anda selama bulan <?php echo e(now()->translatedFormat('F Y')); ?>
+
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <!-- Pie Chart Section -->
+            <div class="dashboard-card p-6 animate__animated animate__fadeInUp animate-delay-1 feature-card">
+                <h3 class="text-xl font-bold text-[#2D2D4C] mb-4">Distribusi Mood</h3>
+                <div class="chart-container">
+                    <canvas id="moodPieChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Mood Statistics -->
+            <div class="dashboard-card p-6 animate__animated animate__fadeInUp animate-delay-2 feature-card">
+                <h3 class="text-xl font-bold text-[#2D2D4C] mb-4">Detail Statistik</h3>
+                <div class="space-y-4" id="mood-stats">
+                    <!-- Stats will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Mood History Section -->
+        <div class="dashboard-card p-6 mt-6 md:mt-8 animate__animated animate__fadeInUp animate-delay-3 feature-card">
+            <h3 class="text-xl font-bold text-[#2D2D4C] mb-4">Riwayat Mood Bulan Ini</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full table-auto">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="px-4 py-2 text-left">Tanggal</th>
+                            <th class="px-4 py-2 text-left">Mood</th>
+                            <th class="px-4 py-2 text-left">Catatan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mood-history">
+                        <!-- Mood history will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-[#2D2D4C] text-white text-center py-6 mt-8 relative z-10 animate__animated animate__fadeInUp animate-delay-4">
+        <p>&copy; 2025 Seriva. Semua hati berharga.</p>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburger = document.querySelector('.hamburger');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('active');
+            }
+        });
+
+        // User dropdown functionality (desktop)
+        const userMenuButton = document.getElementById('user-menu-button');
+        const userDropdown = document.getElementById('user-dropdown');
+
+        if (userMenuButton && userDropdown) {
+            userMenuButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userDropdown.classList.toggle('hidden');
+            });
+        }
+
+        // Mobile user dropdown functionality
+        const mobileUserMenuButton = document.getElementById('mobile-user-menu-button');
+        const mobileUserDropdown = document.getElementById('mobile-user-dropdown');
+
+        if (mobileUserMenuButton && mobileUserDropdown) {
+            mobileUserMenuButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mobileUserDropdown.classList.toggle('hidden');
+            });
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (userDropdown && !userDropdown.contains(e.target) && !userMenuButton.contains(e.target)) {
+                userDropdown.classList.add('hidden');
+            }
+
+            if (mobileUserDropdown && !mobileUserDropdown.contains(e.target) && !mobileUserMenuButton.contains(e.target)) {
+                mobileUserDropdown.classList.add('hidden');
+            }
+        });
+
+        // Prevent dropdowns from closing when clicking inside them
+        if (userDropdown) {
+            userDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        if (mobileUserDropdown) {
+            mobileUserDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        // Mood mapping
+        const moodMapping = {
+            '1': {
+                name: 'Senang',
+                color: '#C6F6D5',
+                textColor: '#22543D'
+            },
+            '2': {
+                name: 'Sedih',
+                color: '#BEE3F8',
+                textColor: '#1A365D'
+            },
+            '3': {
+                name: 'Stres',
+                color: '#FED7D7',
+                textColor: '#742A2A'
+            },
+            '4': {
+                name: 'Tenang',
+                color: '#E9D8FD',
+                textColor: '#44337A'
+            }
+        };
+
+        // Load mood data and render chart
+        async function loadMoodData() {
+            try {
+                const response = await fetch('/mood/monthly-data?month=<?php echo e(now()->format("m")); ?>&year=<?php echo e(now()->format("Y")); ?>');
+                const data = await response.json();
+
+                renderPieChart(data);
+                renderStats(data);
+                renderMoodHistory(data.history);
+            } catch (error) {
+                console.error('Error loading mood data:', error);
+            }
+        }
+
+        // Render pie chart
+        function renderPieChart(data) {
+            const ctx = document.getElementById('moodPieChart').getContext('2d');
+
+            const chartData = {
+                labels: data.labels,
+                datasets: [{
+                    data: data.values,
+                    backgroundColor: data.colors,
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            };
+
+            const config = {
+                type: 'pie',
+                data: chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Poppins', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        }
+
+        // Render statistics
+        function renderStats(data) {
+            const statsContainer = document.getElementById('mood-stats');
+            const total = data.values.reduce((a, b) => a + b, 0);
+
+            let statsHTML = '';
+
+            data.labels.forEach((label, index) => {
+                const value = data.values[index];
+                const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
+                const moodData = moodMapping[data.keys[index]];
+
+                statsHTML += `
+                    <div class="flex items-center justify-between p-3 rounded-lg" style="background-color: ${moodData.color}20;">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 rounded-full mr-3" style="background-color: ${moodData.color};"></div>
+                            <span class="font-medium" style="color: ${moodData.textColor};">${label}</span>
+                        </div>
+                        <div>
+                            <span class="font-bold" style="color: ${moodData.textColor};">${value} hari (${percentage}%)</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            statsHTML += `
+                <div class="bg-gray-100 p-3 rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <span class="font-medium text-gray-700">Total Hari</span>
+                        <span class="font-bold text-gray-900">${total} hari</span>
+                    </div>
+                </div>
+            `;
+
+            statsContainer.innerHTML = statsHTML;
+        }
+
+        // Render mood history
+        function renderMoodHistory(history) {
+            const historyContainer = document.getElementById('mood-history');
+
+            if (history.length === 0) {
+                historyContainer.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="px-4 py-4 text-center text-gray-500">
+                            Belum ada data mood untuk bulan ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let historyHTML = '';
+
+            history.forEach(entry => {
+                const moodData = moodMapping[entry.mood];
+                const date = new Date(entry.date);
+                const formattedDate = date.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                historyHTML += `
+                    <tr class="border-b border-gray-100">
+                        <td class="px-4 py-3">${formattedDate}</td>
+                        <td class="px-4 py-3">
+                            <span class="inline-block px-3 py-1 rounded-full text-sm font-medium"
+                                  style="background-color: ${moodData.color}; color: ${moodData.textColor};">
+                                ${moodData.name}
+                            </span>
+                        </td>
+                        <td class="px-4 py-3">${entry.note || '-'}</td>
+                    </tr>
+                `;
+            });
+
+            historyContainer.innerHTML = historyHTML;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMoodData();
+
+            // Add interactive background elements on mouse move
+            document.addEventListener('mousemove', function (e) {
+                const floatingElements = document.querySelectorAll('.bg-element');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+
+                floatingElements.forEach(element => {
+                    element.style.transform = `translate(${x * 10 - 5}px, ${y * 10 - 5}px)`;
+                });
+            });
+        });
+    </script>
+</body>
+
+</html><?php /**PATH C:\Users\Admin\Downloads\mind-ease\mind-ease\resources\views/mood/index.blade.php ENDPATH**/ ?>

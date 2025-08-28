@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seriva - Quotes Inspiratif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="{{ asset('css/quotes.css') }}">
+</head>
+
+<body class="min-h-screen">
+    <!-- Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="bg-element w-64 h-64 bg-purple-300 top-1/4 -left-16 floating animate-delay-1"></div>
+        <div class="bg-element w-48 h-48 bg-blue-300 top-1/3 -right-12 floating animate-delay-2"></div>
+        <div class="bg-element w-32 h-32 bg-pink-300 bottom-1/4 left-1/4 floating animate-delay-3"></div>
+        <div class="bg-element w-40 h-40 bg-indigo-300 bottom-1/3 right-1/4 floating animate-delay-4"></div>
+
+        <!-- Additional animated background elements -->
+        <div class="absolute top-1/4 left-1/4 w-20 h-20 rounded-full bg-purple-100/20 floating"
+            style="animation-delay: 0.5s;"></div>
+        <div class="absolute top-1/3 right-1/4 w-16 h-16 rounded-full bg-blue-100/20 floating"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-1/4 left-1/3 w-24 h-24 rounded-full bg-pink-100/15 floating"
+            style="animation-delay: 1.5s;"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md px-4 py-4 md:px-6 relative" style="z-index: 1000;">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center animate__animated animate__fadeInLeft">
+                <img src="{{ asset('img/logo-seriva.png') }}" alt="Logo Seriva" class="h-[50px] w-[50px] mr-2">
+                <h1 class="text-2xl font-bold text-[#2D2D4C]">Seriva</h1>
+            </div>
+
+            {{-- dekstop navbar --}}
+            @include('layouts.dekstop')
+            {{-- mobile dropdown --}}
+            @include('layouts.mobile')
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6 md:py-8 relative" style="z-index: 1;">
+        <!-- Header Section -->
+        <div class="dashboard-card p-6 mb-6 md:mb-8 animate__animated animate__fadeInUp"
+            style="position: relative; z-index: 1;">
+            <h2 class="text-2xl md:text-3xl font-bold text-[#2D2D4C] mb-2">Kutipan Inspiratif</h2>
+            <p class="text-gray-600">Temukan kutipan-kutipan motivasional dari tokoh-tokoh terkenal untuk menginspirasi
+                harimu</p>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-3 mt-4">
+                <button class="filter-btn active px-4 py-2 rounded-lg" data-category="all">Semua</button>
+                <button class="filter-btn px-4 py-2 rounded-lg" data-category="motivation">Motivasi</button>
+                <button class="filter-btn px-4 py-2 rounded-lg" data-category="life">Kehidupan</button>
+                <button class="filter-btn px-4 py-2 rounded-lg" data-category="success">Kesuksesan</button>
+                <button class="filter-btn px-4 py-2 rounded-lg" data-category="wisdom">Kebijaksanaan</button>
+            </div>
+        </div>
+
+        <!-- Quotes Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8" id="quotes-container">
+            <!-- Quotes will be populated by JavaScript -->
+        </div>
+
+        <!-- Load More Button -->
+        <div class="flex justify-center mt-8">
+            <button id="load-more" class="btn-primary text-white px-6 py-3 rounded-lg btn-hover-effect pulse-slow">
+                Muat Lebih Banyak
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-[#2D2D4C] text-white text-center py-6 mt-8 relative z-10 animate__animated animate__fadeInUp animate-delay-4">
+        <p>&copy; 2025 Seriva. Semua hati berharga.</p>
+    </footer>
+
+    <!-- Success Message Popup -->
+    <div id="success-popup"
+        class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-500 opacity-0 -translate-y-4">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-3"></i>
+            <p id="success-text" class="text-sm font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Modal/Popup untuk Detail Quote -->
+    <div class="modal-overlay" id="quote-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div id="modal-body">
+                <!-- Konten akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ asset('js/quotes.js') }}">
+
+    </script>
+</body>
+
+</html>
